@@ -1,0 +1,74 @@
+@model List<Portfolio.Models.Domain.SkillItem>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Skills Management";
+    var adminSecret = ViewBag.AdminSecret as string ?? string.Empty;
+}
+
+<div class="table-card">
+    <div class="table-header">
+        <div>
+            <h3><i class="fa-solid fa-layer-group" style="color: var(--accent-cyan);"></i> Technical Skills</h3>
+            <p style="color: var(--text-muted); font-size: 0.85rem;">Manage skill names, categories, icons, and display order</p>
+        </div>
+        <div>
+            <a href="/@adminSecret/createoreditskill" class="btn btn-sm btn-primary">
+                <i class="fa-solid fa-plus"></i> Add New Skill
+            </a>
+        </div>
+    </div>
+
+    <div style="overflow-x: auto;">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Icon</th>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Order</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var s in Model)
+                {
+                    <tr>
+                        <td>
+                            <div class="skill-icon" style="width: 2rem; height: 2rem; font-size: 1rem;">
+                                <i class="@s.IconClass"></i>
+                            </div>
+                        </td>
+                        <td><strong>@s.Name</strong></td>
+                        <td><span class="tech-tag">@s.Category</span></td>
+                        <td>@s.DisplayOrder</td>
+                        <td>
+                            <span class="badge-status @(s.IsVisible ? "badge-success" : "badge-warning")">
+                                @(s.IsVisible ? "Visible" : "Hidden")
+                            </span>
+                        </td>
+                        <td>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <a href="/@adminSecret/createoreditskill/@s.Id" class="btn btn-sm btn-secondary" title="Edit">
+                                    <i class="fa-solid fa-pen-to-square"></i>
+                                </a>
+                                <form asp-controller="Admin" asp-action="ToggleSkillVisibility" asp-route-id="@s.Id" method="post" style="display: inline;">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-sm btn-outline" title="Toggle Visibility">
+                                        <i class="fa-solid @(s.IsVisible ? "fa-eye-slash" : "fa-eye")"></i>
+                                    </button>
+                                </form>
+                                <form asp-controller="Admin" asp-action="DeleteSkill" asp-route-id="@s.Id" method="post" class="confirm-delete-form" style="display: inline;">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-sm btn-secondary" style="color: var(--accent-rose);" title="Delete">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

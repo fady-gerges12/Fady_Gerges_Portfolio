@@ -1,0 +1,78 @@
+@model List<Portfolio.Models.Domain.ContactMessage>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Contact Messages Inbox";
+    var adminSecret = ViewBag.AdminSecret as string ?? string.Empty;
+}
+
+<div class="table-card">
+    <div class="table-header">
+        <div>
+            <h3><i class="fa-solid fa-inbox" style="color: var(--accent-amber);"></i> Inquiries Inbox</h3>
+            <p style="color: var(--text-muted); font-size: 0.85rem;">Messages submitted via public contact form</p>
+        </div>
+    </div>
+
+    <div style="overflow-x: auto;">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Status</th>
+                    <th>Date (UTC)</th>
+                    <th>Sender Name</th>
+                    <th>Email</th>
+                    <th>Subject</th>
+                    <th>Message Preview</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Count == 0)
+                {
+                    <tr>
+                        <td colspan="7" style="text-align: center; color: var(--text-muted); padding: 2rem;">No messages in inbox.</td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var m in Model)
+                    {
+                        <tr style="@(!m.IsRead ? "background: rgba(56, 189, 248, 0.05);" : "")">
+                            <td>
+                                <span class="badge-status @(m.IsRead ? "badge-info" : "badge-warning")">
+                                    @(m.IsRead ? "Read" : "Unread")
+                                </span>
+                            </td>
+                            <td style="font-size: 0.85rem; color: var(--text-muted);">@m.SubmittedAtUtc.ToString("yyyy-MM-dd HH:mm")</td>
+                            <td><strong>@m.SenderName</strong></td>
+                            <td><a href="mailto:@m.SenderEmail" style="color: var(--accent-cyan);">@m.SenderEmail</a></td>
+                            <td>@m.Subject</td>
+                            <td style="color: var(--text-muted); max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                                @m.Message
+                            </td>
+                            <td>
+                                <div style="display: flex; gap: 0.5rem;">
+                                    <form asp-controller="Admin" asp-action="ToggleMessageRead" asp-route-id="@m.Id" method="post" style="display: inline;">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-sm btn-outline" title="@(m.IsRead ? "Mark Unread" : "Mark Read")">
+                                            <i class="fa-solid @(m.IsRead ? "fa-envelope-open" : "fa-envelope")"></i>
+                                        </button>
+                                    </form>
+                                    <a href="mailto:@m.SenderEmail?subject=Re: @m.Subject" class="btn btn-sm btn-secondary" title="Reply">
+                                        <i class="fa-solid fa-reply"></i>
+                                    </a>
+                                    <form asp-controller="Admin" asp-action="ArchiveMessage" asp-route-id="@m.Id" method="post" style="display: inline;">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-sm btn-secondary" title="Archive">
+                                            <i class="fa-solid fa-box-archive"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

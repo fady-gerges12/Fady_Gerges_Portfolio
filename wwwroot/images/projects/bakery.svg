@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1f1206" />
+      <stop offset="50%" stop-color="#331f0a" />
+      <stop offset="100%" stop-color="#1a0f05" />
+    </linearGradient>
+    <linearGradient id="bake" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#ea580c" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)" />
+  <circle cx="400" cy="180" r="100" fill="url(#bake)" opacity="0.15" />
+  <g transform="translate(400, 175) scale(2.2)" stroke="#fbbf24" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M -20 12 C -20 0 20 0 20 12 Z M -12 0 C -12 -12 12 -12 12 0" />
+    <path d="M -8 12 L -8 16 M 8 12 L 8 16" />
+  </g>
+  <text x="400" y="295" text-anchor="middle" fill="#f8fafc" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="30">MAADI GOLDEN BAKERY</text>
+  <text x="400" y="330" text-anchor="middle" fill="#fbbf24" font-family="'Inter', sans-serif" font-weight="600" font-size="16">Bilingual Showcase &bull; Node.js &bull; MongoDB CMS</text>
+</svg>

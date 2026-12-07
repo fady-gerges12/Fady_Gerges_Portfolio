@@ -1,0 +1,95 @@
+/* =========================================================
+   RTL STYLESHEET (Arabic Layout System)
+   Fady Girgis Youssef - Full-Stack Developer
+   ========================================================= */
+
+[dir="rtl"] {
+  font-family: var(--font-ar) !important;
+}
+
+[dir="rtl"] body {
+  font-family: var(--font-ar);
+  text-align: right;
+}
+
+[dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3, [dir="rtl"] h4, [dir="rtl"] h5, [dir="rtl"] h6 {
+  font-family: var(--font-ar);
+  font-weight: 700;
+}
+
+/* Invert directions & margins */
+[dir="rtl"] .academic-badge {
+  border-left: none;
+  border-right: 4px solid var(--accent-indigo);
+}
+
+[dir="rtl"] .project-badge-feat {
+  right: auto;
+  left: 1rem;
+}
+
+[dir="rtl"] .badge-float-1 {
+  left: auto;
+  right: -20px;
+}
+
+[dir="rtl"] .badge-float-2 {
+  right: auto;
+  left: -20px;
+}
+
+/* Icons that indicate forward direction flip horizontally */
+[dir="rtl"] .fa-arrow-right, 
+[dir="rtl"] .fa-arrow-left,
+[dir="rtl"] .fa-chevron-right, 
+[dir="rtl"] .fa-chevron-left {
+  transform: scaleX(-1);
+}
+
+/* Maintain English left-aligned numbers & code */
+[dir="rtl"] code, [dir="rtl"] pre, [dir="rtl"] .tech-tag {
+  direction: ltr;
+  display: inline-block;
+}
+
+/* Admin Sidebar RTL adjustments */
+[dir="rtl"] .admin-sidebar {
+  left: auto;
+  right: 0;
+  border-right: none;
+  border-left: 1px solid var(--border-subtle);
+}
+
+[dir="rtl"] .admin-main {
+  margin-left: 0;
+  margin-right: 260px;
+}
+
+[dir="rtl"] .admin-nav-item i {
+  margin-right: 0;
+  margin-left: 0.75rem;
+}
+
+[dir="rtl"] .admin-sidebar-close {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+@media (max-width: 992px) {
+  [dir="rtl"] .admin-sidebar {
+    left: auto;
+    right: 0;
+    transform: translateX(100%);
+  }
+  [dir="rtl"] .admin-sidebar.open {
+    transform: translateX(0);
+  }
+  [dir="rtl"] .admin-main {
+    margin-right: 0;
+    margin-left: 0;
+    width: 100%;
+  }
+  [dir="rtl"] .navbar-links a {
+    text-align: right;
+  }
+}

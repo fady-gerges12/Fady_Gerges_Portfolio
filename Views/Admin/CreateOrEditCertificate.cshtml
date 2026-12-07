@@ -1,0 +1,67 @@
+@model Portfolio.Models.ViewModels.Admin.CertificateEditViewModel
+@{
+    Layout = "_AdminLayout";
+    var isNew = string.IsNullOrEmpty(Model.Id);
+    ViewData["Title"] = isNew ? "Add Certificate" : "Edit Certificate";
+    var adminSecret = ViewBag.AdminSecret as string ?? string.Empty;
+}
+
+<div class="admin-card">
+    <div style="margin-bottom: 2rem;">
+        <a href="/@adminSecret/certificates" class="btn btn-sm btn-outline">
+            <i class="fa-solid fa-arrow-left"></i> Back to Certificates
+        </a>
+    </div>
+
+    <form asp-controller="Admin" asp-action="CreateOrEditCertificate" method="post" enctype="multipart/form-data">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="DisplayOrder" />
+
+        <div class="form-grid-2">
+            <div class="form-group">
+                <label class="form-label" asp-for="TitleEn">Certificate Title</label>
+                <input asp-for="TitleEn" class="form-control" required />
+            </div>
+            <div class="form-group">
+                <label class="form-label" asp-for="IssuingOrganization">Issuing Body (e.g. ITI, Cisco, Upwork)</label>
+                <input asp-for="IssuingOrganization" class="form-control" required />
+            </div>
+        </div>
+
+        <div class="form-grid-2">
+            <div class="form-group">
+                <label class="form-label" asp-for="IssueDate">Issue Date</label>
+                <input asp-for="IssueDate" class="form-control" type="date" />
+            </div>
+            <div class="form-group">
+                <label class="form-label" asp-for="CredentialId">Credential Identifier</label>
+                <input asp-for="CredentialId" class="form-control" placeholder="e.g. ITI-FS-2026-..." />
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" asp-for="VerificationUrl">Online Verification Link</label>
+            <input asp-for="VerificationUrl" class="form-control" type="url" placeholder="https://..." />
+        </div>
+
+        <div class="form-grid-2" style="align-items: center; margin-top: 1rem;">
+            <div>
+                <label class="form-label">Certificate Image or PDF</label>
+                <input type="file" asp-for="ImageFile" class="form-control" accept=".jpg,.jpeg,.png,.webp,.pdf" />
+            </div>
+            <div class="form-group" style="padding-top: 1.5rem;">
+                <label style="display: flex; align-items: center; gap: 0.6rem; cursor: pointer;">
+                    <input type="checkbox" asp-for="IsVisible" />
+                    <span>Visible on public site</span>
+                </label>
+            </div>
+        </div>
+
+        <div style="margin-top: 2rem;">
+            <button type="submit" class="btn btn-primary">
+                <i class="fa-solid fa-check"></i> Save Certificate
+            </button>
+        </div>
+    </form>
+</div>

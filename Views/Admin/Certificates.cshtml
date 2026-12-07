@@ -1,0 +1,66 @@
+@model List<Portfolio.Models.Domain.CertificateItem>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Certifications Management";
+    var adminSecret = ViewBag.AdminSecret as string ?? string.Empty;
+}
+
+<div class="table-card">
+    <div class="table-header">
+        <div>
+            <h3><i class="fa-solid fa-award" style="color: var(--accent-indigo);"></i> Certificates &amp; Credentials</h3>
+            <p style="color: var(--text-muted); font-size: 0.85rem;">Manage professional certificates, issuing organizations, and credentials</p>
+        </div>
+        <div>
+            <a href="/@adminSecret/createoreditcertificate" class="btn btn-sm btn-primary">
+                <i class="fa-solid fa-plus"></i> Add Certificate
+            </a>
+        </div>
+    </div>
+
+    <div style="overflow-x: auto;">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Organization</th>
+                    <th>Issue Date</th>
+                    <th>Credential ID</th>
+                    <th>Status</th>
+                    <th>Order</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var c in Model)
+                {
+                    <tr>
+                        <td><strong>@c.Title</strong></td>
+                        <td>@c.IssuingOrganization</td>
+                        <td>@c.IssueDate.ToString("yyyy-MM")</td>
+                        <td><code>@(c.CredentialId ?? "-")</code></td>
+                        <td>
+                            <span class="badge-status @(c.IsVisible ? "badge-success" : "badge-warning")">
+                                @(c.IsVisible ? "Visible" : "Hidden")
+                            </span>
+                        </td>
+                        <td>@c.DisplayOrder</td>
+                        <td>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <a href="/@adminSecret/createoreditcertificate/@c.Id" class="btn btn-sm btn-secondary" title="Edit">
+                                    <i class="fa-solid fa-pen-to-square"></i>
+                                </a>
+                                <form asp-controller="Admin" asp-action="DeleteCertificate" asp-route-id="@c.Id" method="post" class="confirm-delete-form" style="display: inline;">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-sm btn-secondary" style="color: var(--accent-rose);" title="Delete">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

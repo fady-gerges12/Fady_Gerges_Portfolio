@@ -1,0 +1,62 @@
+@model Portfolio.Models.ViewModels.Admin.SkillEditViewModel
+@{
+    Layout = "_AdminLayout";
+    var isNew = string.IsNullOrEmpty(Model.Id);
+    ViewData["Title"] = isNew ? "Add Technical Skill" : "Edit Technical Skill";
+    var adminSecret = ViewBag.AdminSecret as string ?? string.Empty;
+}
+
+<div class="admin-card">
+    <div style="margin-bottom: 2rem;">
+        <a href="/@adminSecret/skills" class="btn btn-sm btn-outline">
+            <i class="fa-solid fa-arrow-left"></i> Back to Skills
+        </a>
+    </div>
+
+    <form asp-controller="Admin" asp-action="CreateOrEditSkill" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+
+        <div class="form-grid-2">
+            <div class="form-group">
+                <label class="form-label" asp-for="Name">Skill / Technology Name</label>
+                <input asp-for="Name" class="form-control" required placeholder="e.g. C# / ASP.NET Core" />
+            </div>
+            <div class="form-group">
+                <label class="form-label" asp-for="Category">Category</label>
+                <select asp-for="Category" class="form-control" required>
+                    <option value="Backend">Backend &amp; APIs</option>
+                    <option value="Databases">Databases &amp; Storage</option>
+                    <option value="Frontend">Frontend &amp; Web</option>
+                    <option value="Tools">Tools &amp; DevOps</option>
+                    <option value="Engineering">Software Engineering Principles</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-grid-2">
+            <div class="form-group">
+                <label class="form-label" asp-for="IconClass">FontAwesome Icon Class</label>
+                <input asp-for="IconClass" class="form-control" required placeholder="e.g. fa-brands fa-microsoft" />
+                <p style="color: var(--text-faint); font-size: 0.8rem; margin-top: 0.3rem;">Check fontawesome.com for classes (e.g. fa-brands fa-js, fa-solid fa-database)</p>
+            </div>
+            <div class="form-group">
+                <label class="form-label" asp-for="DisplayOrder">Display Order Index</label>
+                <input type="number" asp-for="DisplayOrder" class="form-control" />
+            </div>
+        </div>
+
+        <div class="form-group" style="margin-top: 0.5rem;">
+            <label style="display: flex; align-items: center; gap: 0.6rem; cursor: pointer;">
+                <input type="checkbox" asp-for="IsVisible" />
+                <span style="font-weight: 600;">Visible on public portfolio</span>
+            </label>
+        </div>
+
+        <div style="margin-top: 2rem;">
+            <button type="submit" class="btn btn-primary">
+                <i class="fa-solid fa-check"></i> Save Skill
+            </button>
+        </div>
+    </form>
+</div>

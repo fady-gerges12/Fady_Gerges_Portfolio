@@ -1,0 +1,87 @@
+@model Portfolio.Models.ViewModels.Admin.ProjectEditViewModel
+@{
+    Layout = "_AdminLayout";
+    var isNew = string.IsNullOrEmpty(Model.Id);
+    ViewData["Title"] = isNew ? "Create New Project" : "Edit Project";
+    var adminSecret = ViewBag.AdminSecret as string ?? string.Empty;
+}
+
+<div class="admin-card">
+    <div style="margin-bottom: 2rem;">
+        <a href="/@adminSecret/projects" class="btn btn-sm btn-outline">
+            <i class="fa-solid fa-arrow-left"></i> Back to Projects
+        </a>
+    </div>
+
+    <form asp-controller="Admin" asp-action="CreateOrEditProject" method="post" enctype="multipart/form-data">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+
+        <div class="form-grid-2">
+            <div class="form-group">
+                <label class="form-label" asp-for="TitleEn">Project Title</label>
+                <input asp-for="TitleEn" class="form-control" required />
+            </div>
+            <div class="form-group">
+                <label class="form-label" asp-for="Category">Project Category</label>
+                <input asp-for="Category" class="form-control" required placeholder="Full-Stack Web, Backend & Systems, etc." />
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" asp-for="ShortDescriptionEn">Project Description</label>
+            <textarea asp-for="ShortDescriptionEn" class="form-control" rows="3" required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" asp-for="TechnologiesCommaSeparated">Languages &amp; Technologies (Comma Separated)</label>
+            <input asp-for="TechnologiesCommaSeparated" class="form-control" required placeholder="ASP.NET Core, C#, MongoDB, JavaScript" />
+        </div>
+
+        <div class="form-grid-2">
+            <div class="form-group">
+                <label class="form-label" asp-for="GitHubUrl">GitHub Repository URL</label>
+                <input asp-for="GitHubUrl" class="form-control" type="url" placeholder="https://github.com/..." />
+            </div>
+            <div class="form-group">
+                <label class="form-label" asp-for="LiveDemoUrl">Live Demo URL</label>
+                <input asp-for="LiveDemoUrl" class="form-control" type="url" placeholder="https://..." />
+            </div>
+        </div>
+
+        <!-- Thumbnail Upload -->
+        <div class="form-grid-2" style="align-items: center; margin-top: 1rem;">
+            <div>
+                <label class="form-label">Project Image</label>
+                <input type="file" asp-for="ThumbnailFile" class="form-control image-preview-input" data-preview-target="thumbPreview" accept=".jpg,.jpeg,.png,.webp" />
+                <p style="color: var(--text-faint); font-size: 0.8rem; margin-top: 0.35rem;">Supported: JPG, PNG, WEBP</p>
+            </div>
+            <div style="text-align: center;">
+                <img id="thumbPreview" src="@Model.ExistingThumbnailUrl" alt="Project Image" style="width: 140px; height: 82px; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--border-medium); margin: 0 auto;" />
+            </div>
+        </div>
+
+        <div class="form-grid-2" style="margin-top: 1.5rem;">
+            <div class="form-group">
+                <label class="form-label" asp-for="DisplayOrder">Display Order</label>
+                <input type="number" asp-for="DisplayOrder" class="form-control" />
+            </div>
+            <div style="display: flex; gap: 2rem; align-items: center; padding-top: 1.8rem;">
+                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                    <input type="checkbox" asp-for="IsFeatured" />
+                    <span>Featured Badge</span>
+                </label>
+                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                    <input type="checkbox" asp-for="IsPublished" />
+                    <span>Published</span>
+                </label>
+            </div>
+        </div>
+
+        <div style="margin-top: 2.5rem;">
+            <button type="submit" class="btn btn-primary">
+                <i class="fa-solid fa-check"></i> Save Project
+            </button>
+        </div>
+    </form>
+</div>

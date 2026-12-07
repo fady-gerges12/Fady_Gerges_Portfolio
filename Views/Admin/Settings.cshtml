@@ -1,0 +1,77 @@
+@model List<Portfolio.Models.Domain.SecurityAuditLog>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Security & Master Settings";
+    var adminSecret = ViewBag.AdminSecret as string ?? string.Empty;
+}
+
+<div class="admin-card" style="margin-bottom: 2.5rem;">
+    <h3 style="margin-bottom: 1.5rem; color: var(--accent-rose);"><i class="fa-solid fa-key"></i> Change Master Password</h3>
+
+    <form asp-controller="Account" asp-action="ChangePassword" method="post">
+        @Html.AntiForgeryToken()
+
+        <div class="form-group">
+            <label class="form-label">Current Password</label>
+            <input type="password" name="CurrentPassword" class="form-control" required autocomplete="current-password" />
+        </div>
+
+        <div class="form-grid-2">
+            <div class="form-group">
+                <label class="form-label">New Password (Min 10 characters)</label>
+                <input type="password" name="NewPassword" class="form-control" minlength="10" required autocomplete="new-password" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Confirm New Password</label>
+                <input type="password" name="ConfirmPassword" class="form-control" minlength="10" required autocomplete="new-password" />
+            </div>
+        </div>
+
+        <p style="color: var(--text-faint); font-size: 0.85rem; margin-bottom: 1.5rem;">
+            <i class="fa-solid fa-shield"></i> Updating your password will regenerate the security stamp, instantly invalidating active sessions across all devices.
+        </p>
+
+        <button type="submit" class="btn btn-primary" style="background: var(--accent-rose); border-color: var(--accent-rose);">
+            <i class="fa-solid fa-lock"></i> Update Password & Re-Authenticate
+        </button>
+    </form>
+</div>
+
+<!-- Security Audit Log Table -->
+<div class="table-card">
+    <div class="table-header">
+        <div>
+            <h3><i class="fa-solid fa-shield-halved" style="color: var(--accent-rose);"></i> Security Audit Trail</h3>
+            <p style="color: var(--text-muted); font-size: 0.85rem;">Recent security-relevant events recorded by the authentication and middleware filters</p>
+        </div>
+    </div>
+
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Event</th>
+                <th>Timestamp (UTC)</th>
+                <th>Client IP</th>
+                <th>Attempted Email</th>
+                <th>Details</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var log in Model)
+            {
+                var isOk = log.Event.Contains("Success", StringComparison.OrdinalIgnoreCase);
+                <tr>
+                    <td>
+                        <span class="badge-status @(isOk ? "badge-success" : "badge-danger")">
+                            @log.Event
+                        </span>
+                    </td>
+                    <td>@log.Timestamp.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                    <td><code>@log.IpAddress</code></td>
+                    <td>@(log.AttemptedEmail ?? "-")</td>
+                    <td style="color: var(--text-muted);">@log.Details</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

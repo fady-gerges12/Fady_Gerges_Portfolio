@@ -1,0 +1,111 @@
+@model Portfolio.Models.ViewModels.Admin.HeroAboutEditViewModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Hero & About Me CMS";
+}
+
+<div class="admin-card">
+    <form asp-controller="Admin" asp-action="HeroAbout" method="post" enctype="multipart/form-data">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="ExistingAvatarUrl" />
+
+        <h3 style="margin-bottom: 1.5rem; color: var(--accent-cyan);"><i class="fa-solid fa-user-tie"></i> Profile Identity &amp; Hero Section</h3>
+
+        <div class="form-grid-2">
+            <div class="form-group">
+                <label class="form-label" asp-for="FullNameEn">Full Name</label>
+                <input asp-for="FullNameEn" class="form-control" required />
+            </div>
+            <div class="form-group">
+                <label class="form-label" asp-for="TitleEn">Professional Title</label>
+                <input asp-for="TitleEn" class="form-control" required />
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" asp-for="HeadlineEn">Hero Headline</label>
+            <textarea asp-for="HeadlineEn" class="form-control" rows="2" required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" asp-for="ShortBioEn">Short Intro (About Subtitle)</label>
+            <textarea asp-for="ShortBioEn" class="form-control" rows="2" required></textarea>
+        </div>
+
+        <hr style="border: none; border-top: 1px solid var(--border-subtle); margin: 2rem 0;" />
+
+        <h3 style="margin-bottom: 1.5rem; color: var(--accent-indigo);"><i class="fa-solid fa-graduation-cap"></i> Academic &amp; About Me Narrative</h3>
+
+        <div class="form-group">
+            <label class="form-label" asp-for="AcademicBackgroundEn">Academic Background</label>
+            <input asp-for="AcademicBackgroundEn" class="form-control" />
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" asp-for="AboutMeEn">Detailed About Me</label>
+            <textarea asp-for="AboutMeEn" class="form-control" rows="4" required></textarea>
+        </div>
+
+        <hr style="border: none; border-top: 1px solid var(--border-subtle); margin: 2rem 0;" />
+
+        <h3 style="margin-bottom: 1.5rem; color: var(--accent-emerald);"><i class="fa-solid fa-id-card"></i> Profile Photo, Stats &amp; Contact Details</h3>
+
+        <div class="form-grid-2" style="align-items: center;">
+            <div>
+                <label class="form-label">Profile Photo</label>
+                <input type="file" asp-for="AvatarFile" class="form-control image-preview-input" data-preview-target="avatarPreview" accept=".jpg,.jpeg,.png,.webp" />
+                <p style="color: var(--text-faint); font-size: 0.8rem; margin-top: 0.4rem;">Supported: JPG, PNG, WEBP (Max 5MB)</p>
+            </div>
+            <div style="text-align: center;">
+                <img id="avatarPreview" src="@Model.ExistingAvatarUrl" alt="Profile Photo" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent-cyan); margin: 0 auto;" />
+            </div>
+        </div>
+
+        <div class="form-grid-2" style="margin-top: 1.5rem;">
+            <div class="form-group">
+                <label class="form-label" asp-for="YearsOfExperience">Years of Experience</label>
+                <input type="number" asp-for="YearsOfExperience" class="form-control" min="0" />
+            </div>
+            <div class="form-group">
+                <label class="form-label" asp-for="CompletedProjectsCount">Completed Projects Count</label>
+                <input type="number" asp-for="CompletedProjectsCount" class="form-control" min="0" />
+            </div>
+        </div>
+
+        <div class="form-grid-2">
+            <div class="form-group">
+                <label class="form-label" asp-for="PrimaryEmail">Primary Contact Email</label>
+                <input type="email" asp-for="PrimaryEmail" class="form-control" required />
+            </div>
+            <div class="form-group">
+                <label class="form-label" asp-for="PhoneNumber">Phone Number</label>
+                <input type="text" asp-for="PhoneNumber" class="form-control" />
+            </div>
+        </div>
+
+        <div class="form-grid-2">
+            <div class="form-group">
+                <label class="form-label" asp-for="WhatsAppNumber">WhatsApp Number</label>
+                <input type="text" asp-for="WhatsAppNumber" class="form-control" />
+            </div>
+            <div class="form-group">
+                <label class="form-label" asp-for="LocationEn">Location</label>
+                <input type="text" asp-for="LocationEn" class="form-control" />
+            </div>
+        </div>
+
+        <div class="form-group" style="margin-top: 1rem;">
+            <label style="display: flex; align-items: center; gap: 0.6rem; cursor: pointer;">
+                <input type="checkbox" asp-for="IsAvailableForHire" />
+                <span style="font-weight: 600;">Display "Available for Full-Time &amp; Freelance Projects" status badge on homepage</span>
+            </label>
+        </div>
+
+        <div style="margin-top: 2.5rem;">
+            <button type="submit" class="btn btn-primary" style="padding: 0.85rem 2rem;">
+                <i class="fa-solid fa-floppy-disk"></i>
+                <span>Save All Changes</span>
+            </button>
+        </div>
+    </form>
+</div>

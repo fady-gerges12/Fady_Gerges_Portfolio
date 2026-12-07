@@ -1,0 +1,49 @@
+# Build artifacts
+bin/
+obj/
+out/
+publish/
+
+# IDE and editor files
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.swp
+*~
+
+# Environment & secret configuration files
+.env
+.env.*
+!.env.example
+appsettings.*.json
+!appsettings.json
+secrets.json
+*.secrets.json
+
+# Certificates, keys, and sensitive data
+*.pfx
+*.p12
+*.pem
+*.key
+*.crt
+*.cer
+*.der
+
+# Runtime uploads and logs
+wwwroot/uploads/
+logs/
+*.log
+
+# Test results & coverage
+TestResults/
+*.trx
+coverage*/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+Desktop.ini

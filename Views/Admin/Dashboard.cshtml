@@ -1,0 +1,154 @@
+@model Portfolio.Models.ViewModels.Admin.DashboardAnalyticsViewModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "System Overview & Analytics";
+    var adminSecret = ViewBag.AdminSecret as string ?? string.Empty;
+}
+
+<!-- KPI Cards -->
+<div class="metric-grid">
+    <div class="metric-card">
+        <div class="metric-info">
+            <h4>Total Visits</h4>
+            <div class="metric-value" style="color: var(--accent-cyan);">@Model.TotalVisits</div>
+        </div>
+        <div class="metric-icon">
+            <i class="fa-solid fa-eye"></i>
+        </div>
+    </div>
+
+    <div class="metric-card">
+        <div class="metric-info">
+            <h4>Unique Visitors</h4>
+            <div class="metric-value" style="color: var(--accent-indigo);">@Model.UniqueVisitors</div>
+        </div>
+        <div class="metric-icon" style="background: rgba(99, 102, 241, 0.1); color: var(--accent-indigo);">
+            <i class="fa-solid fa-users"></i>
+        </div>
+    </div>
+
+    <div class="metric-card">
+        <div class="metric-info">
+            <h4>Projects</h4>
+            <div class="metric-value" style="color: var(--accent-emerald);">@Model.PublishedProjects / @Model.TotalProjects</div>
+        </div>
+        <div class="metric-icon" style="background: rgba(16, 185, 129, 0.1); color: var(--accent-emerald);">
+            <i class="fa-solid fa-laptop-code"></i>
+        </div>
+    </div>
+
+    <div class="metric-card">
+        <div class="metric-info">
+            <h4>Unread Inquiries</h4>
+            <div class="metric-value" style="color: var(--accent-amber);">@Model.UnreadMessages</div>
+        </div>
+        <div class="metric-icon" style="background: rgba(245, 158, 11, 0.1); color: var(--accent-amber);">
+            <i class="fa-solid fa-envelope"></i>
+        </div>
+    </div>
+
+    <div class="metric-card">
+        <div class="metric-info">
+            <h4>CV Downloads</h4>
+            <div class="metric-value" style="color: var(--accent-purple);">@Model.CvDownloads</div>
+        </div>
+        <div class="metric-icon" style="background: rgba(168, 85, 247, 0.1); color: var(--accent-purple);">
+            <i class="fa-solid fa-file-arrow-down"></i>
+        </div>
+    </div>
+</div>
+
+<!-- Last 20 Visitors Table -->
+<div class="table-card">
+    <div class="table-header">
+        <div>
+            <h3><i class="fa-solid fa-clock-rotate-left" style="color: var(--accent-cyan);"></i> Last 20 Visitors</h3>
+            <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.25rem;">
+                Recent visitor activity (Date &amp; Time, Operating System, and Browser).
+            </p>
+        </div>
+    </div>
+
+    <div style="overflow-x: auto;">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Date &amp; Time (UTC)</th>
+                    <th>Operating System (OS)</th>
+                    <th>Browser</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.RecentVisitors.Count == 0)
+                {
+                    <tr>
+                        <td colspan="3" style="text-align: center; color: var(--text-muted); padding: 2rem;">No visitor traffic logged yet.</td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var v in Model.RecentVisitors)
+                    {
+                        <tr>
+                            <td style="color: var(--text-muted); font-size: 0.85rem;">@v.Timestamp.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                            <td>@v.OperatingSystem</td>
+                            <td>@v.Browser</td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Recent Security Audit Logs -->
+<div class="table-card">
+    <div class="table-header">
+        <div>
+            <h3><i class="fa-solid fa-shield-halved" style="color: var(--accent-rose);"></i> Recent Security & Audit Logs</h3>
+            <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.25rem;">
+                Monitors login attempts, lockout triggers, and route probes.
+            </p>
+        </div>
+    </div>
+
+    <div style="overflow-x: auto;">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Event</th>
+                    <th>Timestamp (UTC)</th>
+                    <th>Client IP</th>
+                    <th>Attempted Email</th>
+                    <th>Details</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.RecentSecurityLogs.Count == 0)
+                {
+                    <tr>
+                        <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 2rem;">No security incidents recorded.</td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var s in Model.RecentSecurityLogs)
+                    {
+                        var isSuccess = s.Event.Contains("Success", StringComparison.OrdinalIgnoreCase);
+                        <tr>
+                            <td>
+                                <span class="badge-status @(isSuccess ? "badge-success" : "badge-danger")">
+                                    @s.Event
+                                </span>
+                            </td>
+                            <td style="color: var(--text-muted); font-size: 0.85rem;">@s.Timestamp.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                            <td><code>@s.IpAddress</code></td>
+                            <td>@(s.AttemptedEmail ?? "-")</td>
+                            <td style="color: var(--text-muted);">@s.Details</td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

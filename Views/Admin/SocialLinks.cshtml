@@ -1,0 +1,83 @@
+@model List<Portfolio.Models.Domain.SocialLink>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Social Links Management";
+    var adminSecret = ViewBag.AdminSecret as string ?? string.Empty;
+}
+
+<div class="table-card">
+    <div class="table-header">
+        <div>
+            <h3><i class="fa-solid fa-share-nodes" style="color: var(--accent-cyan);"></i> Social Media Platforms</h3>
+            <p style="color: var(--text-muted); font-size: 0.85rem;">Manage external links on hero section and footer</p>
+        </div>
+    </div>
+
+    <!-- Add Form Inline -->
+    <div class="about-card" style="margin-bottom: 2rem;">
+        <h4 style="margin-bottom: 1rem;">Add / Update Social Link</h4>
+        <form asp-controller="Admin" asp-action="CreateOrEditSocialLink" method="post">
+            @Html.AntiForgeryToken()
+            <div class="form-grid-2">
+                <div class="form-group">
+                    <label class="form-label">Platform Name</label>
+                    <input name="Platform" class="form-control" required placeholder="e.g. GitHub, LinkedIn, WhatsApp" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Profile URL</label>
+                    <input name="Url" class="form-control" type="url" required placeholder="https://..." />
+                </div>
+            </div>
+            <div class="form-grid-2">
+                <div class="form-group">
+                    <label class="form-label">FontAwesome Icon Class</label>
+                    <input name="IconClass" class="form-control" required placeholder="fa-brands fa-github" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Display Order</label>
+                    <input name="DisplayOrder" type="number" class="form-control" value="0" />
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">
+                <i class="fa-solid fa-plus"></i> Add Link
+            </button>
+        </form>
+    </div>
+
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Icon</th>
+                <th>Platform</th>
+                <th>URL</th>
+                <th>Order</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var s in Model)
+            {
+                <tr>
+                    <td><i class="@s.IconClass" style="font-size: 1.25rem;"></i></td>
+                    <td><strong>@s.Platform</strong></td>
+                    <td><a href="@s.Url" target="_blank" style="color: var(--accent-cyan);">@s.Url</a></td>
+                    <td>@s.DisplayOrder</td>
+                    <td>
+                        <span class="badge-status @(s.IsActive ? "badge-success" : "badge-warning")">
+                            @(s.IsActive ? "Active" : "Inactive")
+                        </span>
+                    </td>
+                    <td>
+                        <form asp-controller="Admin" asp-action="DeleteSocialLink" asp-route-id="@s.Id" method="post" class="confirm-delete-form" style="display: inline;">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-sm btn-secondary" style="color: var(--accent-rose);">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

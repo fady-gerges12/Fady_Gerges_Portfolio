@@ -1,0 +1,128 @@
+/* =========================================================
+   DESIGN TOKENS & THEMING (CSS VARIABLES)
+   Adapted from Reference Palette (#101010 / #f2f2f2 Monochrome Glass)
+   with Full Dark & Light Theme Support
+   ========================================================= */
+
+:root {
+  --font-en: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+
+  --transition-fast: 0.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+  --transition-normal: 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+  --transition-slow: 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-full: 9999px;
+}
+
+/* Dark Theme (Default — Reference Website #101010 Palette) */
+[data-theme="dark"] {
+  --bg-body: #101010;
+  --bg-surface: #141414;
+  --bg-surface-elevated: #1c1c1c;
+  --bg-glass: rgba(242, 242, 242, 0.05);
+  --bg-glass-hover: rgba(242, 242, 242, 0.09);
+  --bg-card: linear-gradient(190deg, #252525 0%, #101010 100%);
+  --bg-card-solid: #181818;
+  --bg-card-hover: #222222;
+  --bg-card-outline: rgba(242, 242, 242, 0.04);
+
+  --border-subtle: rgba(242, 242, 242, 0.09);
+  --border-medium: rgba(242, 242, 242, 0.16);
+  --border-strong: rgba(242, 242, 242, 0.32);
+  --border-card: #3d3d3d;
+  --border-card-hover: #888888;
+  --border-accent: rgba(242, 242, 242, 0.35);
+
+  --text-main: #f2f2f2;
+  --text-muted: rgba(242, 242, 242, 0.65);
+  --text-faint: rgba(242, 242, 242, 0.45);
+
+  --nav-bg-fade: linear-gradient(to bottom, rgba(0, 0, 0, 0.55) 0%, rgba(16, 16, 16, 0) 100%);
+  --nav-pill-bg: rgba(242, 242, 242, 0.05);
+  --nav-pill-border: rgba(242, 242, 242, 0.12);
+  --nav-pill-active: rgba(242, 242, 242, 0.1);
+  --nav-glow-bar: #f2f2f2;
+  --nav-glow-shadow: 0 2px 24px 2px rgba(255, 255, 255, 0.85);
+  --glare-line: linear-gradient(to right, transparent 10%, rgba(255, 255, 255, 0.85) 50%, transparent 90%);
+
+  /* Admin & Semantic Accents (Preserved for Admin Dashboard compatibility) */
+  --accent-cyan: #e5e5e5;
+  --accent-indigo: #a3a3a3;
+  --accent-purple: #c084fc;
+  --accent-emerald: #10b981;
+  --accent-amber: #f59e0b;
+  --accent-rose: #f43f5e;
+
+  --accent-gradient: linear-gradient(135deg, #ffffff 0%, #a3a3a3 100%);
+  --accent-gradient-hover: linear-gradient(135deg, #ffffff 0%, #d4d4d4 100%);
+  --btn-primary-bg: #f2f2f2;
+  --btn-primary-text: #101010;
+  --btn-primary-hover: #ffffff;
+
+  --glass-bg: rgba(24, 24, 24, 0.78);
+  --glass-border: rgba(242, 242, 242, 0.12);
+
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.65);
+  --glow-cyan: 0 0 24px rgba(242, 242, 242, 0.18);
+  --glow-indigo: 0 0 24px rgba(242, 242, 242, 0.14);
+}
+
+/* Light Theme (Clean Monochrome Daylight Variant) */
+[data-theme="light"] {
+  --bg-body: #f5f5f7;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #ececef;
+  --bg-glass: rgba(16, 16, 16, 0.05);
+  --bg-glass-hover: rgba(16, 16, 16, 0.09);
+  --bg-card: linear-gradient(190deg, #ffffff 0%, #f3f4f6 100%);
+  --bg-card-solid: #ffffff;
+  --bg-card-hover: #f9fafb;
+  --bg-card-outline: rgba(16, 16, 16, 0.03);
+
+  --border-subtle: rgba(16, 16, 16, 0.09);
+  --border-medium: rgba(16, 16, 16, 0.16);
+  --border-strong: rgba(16, 16, 16, 0.3);
+  --border-card: rgba(16, 16, 16, 0.14);
+  --border-card-hover: rgba(16, 16, 16, 0.38);
+  --border-accent: rgba(16, 16, 16, 0.3);
+
+  --text-main: #101010;
+  --text-muted: rgba(16, 16, 16, 0.68);
+  --text-faint: rgba(16, 16, 16, 0.48);
+
+  --nav-bg-fade: linear-gradient(to bottom, rgba(245, 245, 247, 0.85) 0%, rgba(245, 245, 247, 0) 100%);
+  --nav-pill-bg: rgba(255, 255, 255, 0.72);
+  --nav-pill-border: rgba(16, 16, 16, 0.12);
+  --nav-pill-active: rgba(16, 16, 16, 0.08);
+  --nav-glow-bar: #101010;
+  --nav-glow-shadow: 0 2px 18px 1px rgba(16, 16, 16, 0.35);
+  --glare-line: linear-gradient(to right, transparent 10%, rgba(16, 16, 16, 0.25) 50%, transparent 90%);
+
+  --accent-cyan: #0284c7;
+  --accent-indigo: #4f46e5;
+  --accent-purple: #9333ea;
+  --accent-emerald: #059669;
+  --accent-amber: #d97706;
+  --accent-rose: #e11d48;
+
+  --accent-gradient: linear-gradient(135deg, #101010 0%, #4b5563 100%);
+  --accent-gradient-hover: linear-gradient(135deg, #000000 0%, #374151 100%);
+  --btn-primary-bg: #101010;
+  --btn-primary-text: #f2f2f2;
+  --btn-primary-hover: #262626;
+
+  --glass-bg: rgba(255, 255, 255, 0.84);
+  --glass-border: rgba(16, 16, 16, 0.1);
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 10px 24px rgba(0, 0, 0, 0.07);
+  --shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.1);
+  --glow-cyan: 0 0 20px rgba(16, 16, 16, 0.1);
+  --glow-indigo: 0 0 20px rgba(16, 16, 16, 0.08);
+}

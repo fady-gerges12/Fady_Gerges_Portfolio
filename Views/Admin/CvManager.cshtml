@@ -1,0 +1,187 @@
+@model List<Portfolio.Models.Domain.CvDocument>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "CV & Resume Management";
+    var currentCv = ViewBag.CurrentCv as Portfolio.Models.Domain.CvDocument;
+    var currentResume = ViewBag.CurrentResume as Portfolio.Models.Domain.CvDocument;
+    var resumeHistory = ViewBag.ResumeHistory as List<Portfolio.Models.Domain.CvDocument> ?? new List<Portfolio.Models.Domain.CvDocument>();
+    var adminSecret = ViewBag.AdminSecret as string ?? string.Empty;
+}
+
+<!-- =========================================================
+     1. RESUME PDF MANAGEMENT
+     ========================================================= -->
+<div class="admin-card" style="margin-bottom: 2rem;">
+    <h3 style="margin-bottom: 1rem; color: var(--accent-indigo);"><i class="fa-solid fa-file-lines"></i> Current Active Resume</h3>
+
+    @if (currentResume != null)
+    {
+        <div style="background: var(--bg-surface-elevated); padding: 1.5rem; border-radius: var(--radius-md); border-left: 4px solid var(--accent-indigo); margin-bottom: 1.5rem;">
+            <p><strong>Original File Name:</strong> @currentResume.OriginalFileName</p>
+            <p><strong>System File Name:</strong> <code>@currentResume.FileName</code></p>
+            <p><strong>Size:</strong> @(currentResume.FileSizeBytes / 1024) KB</p>
+            <p><strong>Uploaded:</strong> @currentResume.CreatedAt.ToString("yyyy-MM-dd HH:mm") UTC</p>
+            <p><strong>Total Public Downloads:</strong> <span style="color: var(--accent-emerald); font-weight: 700;">@currentResume.DownloadCount</span></p>
+
+            <div style="margin-top: 1rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                <a href="/Home/DownloadResume?inline=true" target="_blank" class="btn btn-sm btn-outline">
+                    <i class="fa-solid fa-eye"></i> Preview Resume
+                </a>
+                <a href="/Home/DownloadResume" target="_blank" class="btn btn-sm btn-secondary">
+                    <i class="fa-solid fa-download"></i> Download Resume
+                </a>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-warning">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <span>No Resume PDF uploaded yet. Upload an independent Resume PDF below.</span>
+        </div>
+    }
+
+    <h4 style="margin-bottom: 1rem;">Upload New Resume (PDF format, Max 10MB)</h4>
+    <form asp-controller="Admin" asp-action="UploadResume" method="post" enctype="multipart/form-data">
+        @Html.AntiForgeryToken()
+        <div class="form-group">
+            <input type="file" name="resumeFile" class="form-control" accept=".pdf" required />
+            <p style="color: var(--text-faint); font-size: 0.8rem; margin-top: 0.3rem;">Uploading a new PDF sets it as the active Resume independently from the CV.</p>
+        </div>
+        <button type="submit" class="btn btn-primary">
+            <i class="fa-solid fa-cloud-arrow-up"></i> Upload and Set Current Resume
+        </button>
+    </form>
+</div>
+
+<!-- =========================================================
+     2. CV PDF MANAGEMENT
+     ========================================================= -->
+<div class="admin-card" style="margin-bottom: 2rem;">
+    <h3 style="margin-bottom: 1rem; color: var(--accent-cyan);"><i class="fa-solid fa-file-pdf"></i> Current Active CV</h3>
+
+    @if (currentCv != null)
+    {
+        <div style="background: var(--bg-surface-elevated); padding: 1.5rem; border-radius: var(--radius-md); border-left: 4px solid var(--accent-cyan); margin-bottom: 1.5rem;">
+            <p><strong>Original File Name:</strong> @currentCv.OriginalFileName</p>
+            <p><strong>System File Name:</strong> <code>@currentCv.FileName</code></p>
+            <p><strong>Size:</strong> @(currentCv.FileSizeBytes / 1024) KB</p>
+            <p><strong>Uploaded:</strong> @currentCv.CreatedAt.ToString("yyyy-MM-dd HH:mm") UTC</p>
+            <p><strong>Total Public Downloads:</strong> <span style="color: var(--accent-emerald); font-weight: 700;">@currentCv.DownloadCount</span></p>
+
+            <div style="margin-top: 1rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                <a href="/Home/DownloadCv?inline=true" target="_blank" class="btn btn-sm btn-outline">
+                    <i class="fa-solid fa-eye"></i> Preview CV
+                </a>
+                <a href="/Home/DownloadCv" target="_blank" class="btn btn-sm btn-secondary">
+                    <i class="fa-solid fa-download"></i> Download CV
+                </a>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-warning">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <span>No custom CV uploaded yet. The default bundled CV in <code>/files/Fady_Girgis_Youssef_CV.pdf</code> is currently served.</span>
+        </div>
+    }
+
+    <h4 style="margin-bottom: 1rem;">Upload New CV (PDF format, Max 10MB)</h4>
+    <form asp-controller="Admin" asp-action="UploadCv" method="post" enctype="multipart/form-data">
+        @Html.AntiForgeryToken()
+        <div class="form-group">
+            <input type="file" name="cvFile" class="form-control" accept=".pdf" required />
+            <p style="color: var(--text-faint); font-size: 0.8rem; margin-top: 0.3rem;">Uploading a new PDF sets it as the active CV independently from the Resume.</p>
+        </div>
+        <button type="submit" class="btn btn-primary">
+            <i class="fa-solid fa-cloud-arrow-up"></i> Upload and Set Current CV
+        </button>
+    </form>
+</div>
+
+<!-- Resume History Table -->
+<div class="table-card" style="margin-bottom: 2rem;">
+    <h3 style="margin-bottom: 1rem;"><i class="fa-solid fa-history"></i> Resume Version History</h3>
+    <div style="overflow-x: auto;">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Original Name</th>
+                    <th>Upload Date</th>
+                    <th>Size</th>
+                    <th>Downloads</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (resumeHistory.Count == 0)
+                {
+                    <tr>
+                        <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 1.5rem;">No Resume versions uploaded yet.</td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var r in resumeHistory)
+                    {
+                        <tr>
+                            <td><strong>@r.OriginalFileName</strong></td>
+                            <td>@r.CreatedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                            <td>@(r.FileSizeBytes / 1024) KB</td>
+                            <td>@r.DownloadCount</td>
+                            <td>
+                                <span class="badge-status @(r.IsCurrent ? "badge-success" : "badge-info")">
+                                    @(r.IsCurrent ? "Active" : "Archived")
+                                </span>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- CV History Table -->
+<div class="table-card">
+    <h3 style="margin-bottom: 1rem;"><i class="fa-solid fa-history"></i> CV Version History</h3>
+    <div style="overflow-x: auto;">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Original Name</th>
+                    <th>Upload Date</th>
+                    <th>Size</th>
+                    <th>Downloads</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Count == 0)
+                {
+                    <tr>
+                        <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 1.5rem;">No custom CV versions uploaded yet.</td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var c in Model)
+                    {
+                        <tr>
+                            <td><strong>@c.OriginalFileName</strong></td>
+                            <td>@c.CreatedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                            <td>@(c.FileSizeBytes / 1024) KB</td>
+                            <td>@c.DownloadCount</td>
+                            <td>
+                                <span class="badge-status @(c.IsCurrent ? "badge-success" : "badge-info")">
+                                    @(c.IsCurrent ? "Active" : "Archived")
+                                </span>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,105 @@
+@model Portfolio.Models.ViewModels.Public.ProjectDetailsViewModel
+@{
+    ViewData["Title"] = Model.Project.Title;
+}
+
+<div class="section" style="padding-top: 9rem;">
+    <div class="container">
+        <!-- Breadcrumb / Back button -->
+        <div style="margin-bottom: 2rem;">
+            <a href="/info#projects" class="btn btn-sm btn-outline">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Back to Projects</span>
+            </a>
+        </div>
+
+        <div style="max-width: 900px; margin: 0 auto;">
+            <!-- Category and Date -->
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
+                <span class="section-badge" style="margin-bottom: 0;">@Model.Project.Category</span>
+                @if (Model.Project.CompletionDate.HasValue)
+                {
+                    <span style="color: var(--text-faint); font-size: 0.9rem;">
+                        <i class="fa-regular fa-calendar"></i> @Model.Project.CompletionDate.Value.ToString("MMMM yyyy")
+                    </span>
+                }
+            </div>
+
+            <h1 style="font-size: 2.75rem; margin-bottom: 1.25rem;">
+                @Model.Project.Title
+            </h1>
+
+            <p style="font-size: 1.2rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 2rem;">
+                @Model.Project.ShortDescription
+            </p>
+
+            <!-- Links Bar -->
+            <div style="display: flex; gap: 1rem; margin-bottom: 3rem; flex-wrap: wrap;">
+                @if (!string.IsNullOrWhiteSpace(Model.Project.GitHubUrl))
+                {
+                    <a href="@Model.Project.GitHubUrl" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                        <i class="fa-brands fa-github"></i>
+                        <span>View Source on GitHub</span>
+                    </a>
+                }
+                @if (!string.IsNullOrWhiteSpace(Model.Project.LiveDemoUrl))
+                {
+                    <a href="@Model.Project.LiveDemoUrl" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                        <i class="fa-solid fa-globe"></i>
+                        <span>Live Demo</span>
+                    </a>
+                }
+            </div>
+
+            <!-- Main Thumbnail -->
+            <div style="border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border-subtle); margin-bottom: 3rem; box-shadow: var(--shadow-lg);">
+                <img src="@Model.Project.ThumbnailUrl" alt="@Model.Project.Title" style="width: 100%; max-height: 500px; object-fit: cover;" onerror="this.onerror=null; this.src='/images/projects/default.svg';" />
+            </div>
+
+            <!-- Technologies Grid -->
+            <div class="glass-outline-card" style="margin-bottom: 3rem;">
+                <div class="glare-item-top"></div>
+                <div class="about-card">
+                    <h3 style="margin-bottom: 1rem; font-size: 1.2rem;">
+                        <i class="fa-solid fa-microchip"></i>
+                        <span>Technologies &amp; Architecture</span>
+                    </h3>
+                    <div class="project-techs" style="margin-bottom: 0;">
+                        @foreach (var tech in Model.Project.Technologies)
+                        {
+                            <span class="tech-tag" style="font-size: 0.9rem; padding: 0.4rem 0.8rem;">@tech</span>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- In-Depth Case Study Narrative -->
+            <div class="glass-outline-card" style="margin-bottom: 3rem;">
+                <div class="glare-item-top"></div>
+                <div class="about-card">
+                    <h3 style="margin-bottom: 1.25rem; font-size: 1.4rem;">
+                        <i class="fa-solid fa-file-lines"></i>
+                        <span>Case Study &amp; Architecture Narrative</span>
+                    </h3>
+                    <div style="color: var(--text-muted); font-size: 1.05rem; line-height: 1.8; white-space: pre-line;">
+                        @Model.Project.DetailedDescription
+                    </div>
+                </div>
+            </div>
+
+            <!-- Screenshot Gallery -->
+            @if (Model.Project.ScreenshotUrls != null && Model.Project.ScreenshotUrls.Count > 0)
+            {
+                <h3 style="font-size: 1.5rem; margin-bottom: 1.5rem;">Project Gallery &amp; Screenshots</h3>
+                <div style="display: grid; grid-template-columns: 1fr; gap: 2rem; margin-bottom: 4rem;">
+                    @foreach (var shot in Model.Project.ScreenshotUrls)
+                    {
+                        <div style="border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border-subtle); box-shadow: var(--shadow-md);">
+                            <img src="@shot" alt="Screenshot" loading="lazy" style="width: 100%;" />
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div>

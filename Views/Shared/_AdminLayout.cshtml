@@ -1,0 +1,144 @@
+@{
+    var adminSecret = ViewBag.AdminSecret as string ?? string.Empty;
+}
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Admin Portal | Fady Girgis CMS</title>
+
+    <!-- Google Fonts & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <!-- Admin & Core Styles -->
+    <link rel="stylesheet" href="~/css/variables.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+
+    <script>
+        (function() {
+            var stored = localStorage.getItem('portfolio-theme-preference');
+            var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+</head>
+<body class="admin-body">
+    <!-- Backdrop Overlay for Mobile Drawer -->
+    <div class="admin-backdrop" id="adminBackdrop"></div>
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="adminSidebar">
+        <div class="admin-brand">
+            <div class="navbar-logo-icon">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <span>Fady CMS Admin</span>
+            <button type="button" class="icon-btn admin-sidebar-close" id="adminSidebarClose" aria-label="Close Sidebar">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <nav class="admin-nav" id="adminNav">
+            <a href="/@adminSecret/dashboard" class="admin-nav-item @(Context.Request.Path.Value?.Contains("/dashboard") == true ? "active" : "")">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Dashboard &amp; Analytics</span>
+            </a>
+            <a href="/@adminSecret/heroabout" class="admin-nav-item @(Context.Request.Path.Value?.Contains("/heroabout") == true ? "active" : "")">
+                <i class="fa-solid fa-user-pen"></i>
+                <span>Hero &amp; About CMS</span>
+            </a>
+            <a href="/@adminSecret/skills" class="admin-nav-item @(Context.Request.Path.Value?.Contains("/skills") == true ? "active" : "")">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>Skills Management</span>
+            </a>
+            <a href="/@adminSecret/projects" class="admin-nav-item @(Context.Request.Path.Value?.Contains("/projects") == true ? "active" : "")">
+                <i class="fa-solid fa-laptop-code"></i>
+                <span>Projects Portfolio</span>
+            </a>
+            <a href="/@adminSecret/certificates" class="admin-nav-item @(Context.Request.Path.Value?.Contains("/certificates") == true ? "active" : "")">
+                <i class="fa-solid fa-award"></i>
+                <span>Certificates</span>
+            </a>
+            <a href="/@adminSecret/sociallinks" class="admin-nav-item @(Context.Request.Path.Value?.Contains("/sociallinks") == true ? "active" : "")">
+                <i class="fa-solid fa-share-nodes"></i>
+                <span>Social Links</span>
+            </a>
+            <a href="/@adminSecret/messages" class="admin-nav-item @(Context.Request.Path.Value?.Contains("/messages") == true ? "active" : "")">
+                <i class="fa-solid fa-envelope"></i>
+                <span>Inquiries Inbox</span>
+            </a>
+            <a href="/@adminSecret/cvmanager" class="admin-nav-item @(Context.Request.Path.Value?.Contains("/cvmanager") == true ? "active" : "")">
+                <i class="fa-solid fa-file-pdf"></i>
+                <span>Resume &amp; CV</span>
+            </a>
+            <a href="/@adminSecret/settings" class="admin-nav-item @(Context.Request.Path.Value?.Contains("/settings") == true ? "active" : "")">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings &amp; Security</span>
+            </a>
+        </nav>
+
+        <div class="admin-footer">
+            <a href="/" target="_blank" class="btn btn-sm btn-outline" style="width: 100%; margin-bottom: 0.5rem;">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> View Public Site
+            </a>
+            <form asp-controller="Account" asp-action="Logout" method="post">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-sm btn-secondary" style="width: 100%;">
+                    <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+                </button>
+            </form>
+        </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="admin-main">
+        <header class="admin-header">
+            <div class="admin-header-start">
+                <button type="button" class="icon-btn admin-sidebar-toggle" id="adminSidebarToggle" aria-label="Toggle Sidebar Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <h3 class="admin-header-title">@ViewData["Title"]</h3>
+            </div>
+            <div class="admin-header-actions">
+                <button type="button" class="icon-btn" onclick="window.toggleTheme()" title="Toggle Dark/Light">
+                    <i class="theme-toggle-icon fa-solid fa-moon"></i>
+                </button>
+
+                <div class="admin-user-pill">
+                    <i class="fa-solid fa-circle-user"></i>
+                    <span class="admin-user-email">@(User.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value ?? "Admin")</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="admin-content">
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>@TempData["SuccessMessage"]</span>
+                </div>
+            }
+
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="alert alert-danger">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span>@TempData["ErrorMessage"]</span>
+                </div>
+            }
+
+            @RenderBody()
+        </div>
+    </div>
+
+    <script src="~/js/theme.js" asp-append-version="true"></script>
+    <script src="~/js/admin.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

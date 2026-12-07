@@ -1,0 +1,370 @@
+@model Portfolio.Models.ViewModels.Public.HomeViewModel
+@{
+    ViewData["Title"] = "Info — Projects, Certificates, Skills, Resume & CV";
+}
+
+<!-- =========================================================
+     INFO PAGE HEADER & QUICK NAVIGATION
+     ========================================================= -->
+<section class="section info-hero-section">
+    <div class="hero-top-radial" aria-hidden="true"></div>
+    <div class="container">
+        <div class="section-header" style="margin-bottom: 2rem;">
+            <div class="section-badge">
+                <i class="fa-solid fa-circle-info"></i>
+                <span>Portfolio &amp; Background</span>
+            </div>
+            <h1 class="section-title" style="font-size: 3rem;">
+                Engineering <span>Info &amp; Work</span>
+            </h1>
+            <p class="section-subtitle">
+                Explore my projects, verified certifications, technical stack, Resume, and CV.
+            </p>
+        </div>
+
+        <div class="info-quick-links">
+            <a href="#projects" class="filter-btn"><i class="fa-solid fa-laptop-code"></i> Projects</a>
+            <a href="#certificates" class="filter-btn"><i class="fa-solid fa-award"></i> Certificates</a>
+            <a href="#skills" class="filter-btn"><i class="fa-solid fa-code"></i> Skills</a>
+            <a href="#resume" class="filter-btn"><i class="fa-solid fa-file-lines"></i> Resume</a>
+            <a href="#cv" class="filter-btn"><i class="fa-solid fa-file-pdf"></i> CV</a>
+        </div>
+    </div>
+</section>
+
+<!-- =========================================================
+     1. PROJECTS HORIZONTAL AUTO-SCROLLING CAROUSEL
+     ========================================================= -->
+<section class="section section-surface" id="projects">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-badge">
+                <i class="fa-solid fa-laptop-code"></i>
+                <span>Portfolio</span>
+            </div>
+            <h2 class="section-title">Featured <span>Projects</span></h2>
+            <p class="section-subtitle">
+                Enterprise architectures, full-stack systems, and practical web applications. Hover over any card to pause.
+            </p>
+        </div>
+
+        <!-- Project Filters -->
+        <div class="filter-nav">
+            <button type="button" class="filter-btn project-filter-btn active" data-filter="all">All</button>
+            @foreach (var cat in Model.ProjectCategories)
+            {
+                <button type="button" class="filter-btn project-filter-btn" data-filter="@cat">@cat</button>
+            }
+        </div>
+    </div>
+
+    <!-- Full-Bleed Horizontal Auto-Scrolling Carousel -->
+    <div class="carousel-wrapper">
+        <div class="carousel-viewport" id="projectsCarousel" data-carousel="projects">
+            <div class="carousel-track">
+                @foreach (var project in Model.Projects)
+                {
+                    <div class="carousel-item project-carousel-item" data-category="@project.Category" data-original="true">
+                        <div class="project-card-outline">
+                            <div class="glare-item-top"></div>
+                            <article class="project-card">
+                                <!-- Project Photo -->
+                                <div class="project-thumb">
+                                    <img src="@project.ThumbnailUrl"
+                                         alt="@project.Title"
+                                         loading="lazy"
+                                         onerror="this.onerror=null; this.src='/images/projects/default.svg';" />
+                                    @if (project.IsFeatured)
+                                    {
+                                        <span class="project-badge-feat">Featured</span>
+                                    }
+                                </div>
+
+                                <div class="project-content">
+                                    <div class="project-category">@project.Category</div>
+                                    <h3 class="project-title">@project.Title</h3>
+                                    <p class="project-desc">@project.ShortDescription</p>
+
+                                    <div class="project-languages">
+                                        <div class="project-languages-label">
+                                            <i class="fa-solid fa-code"></i>
+                                            <span>Built with:</span>
+                                        </div>
+                                        <div class="project-techs">
+                                            @foreach (var tech in project.Technologies)
+                                            {
+                                                <span class="tech-tag">@tech</span>
+                                            }
+                                        </div>
+                                    </div>
+
+                                    <!-- Non-clickable card: ONLY GitHub and Live Demo buttons -->
+                                    <div class="project-actions">
+                                        @if (!string.IsNullOrWhiteSpace(project.LiveDemoUrl))
+                                        {
+                                            <a href="@project.LiveDemoUrl" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary project-site-btn">
+                                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                                <span>Live Demo</span>
+                                            </a>
+                                        }
+                                        @if (!string.IsNullOrWhiteSpace(project.GitHubUrl))
+                                        {
+                                            <a href="@project.GitHubUrl" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline project-github-link">
+                                                <i class="fa-brands fa-github"></i>
+                                                <span>GitHub</span>
+                                            </a>
+                                        }
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =========================================================
+     2. CERTIFICATES HORIZONTAL AUTO-SCROLLING CAROUSEL
+     ========================================================= -->
+<section class="section" id="certificates">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-badge">
+                <i class="fa-solid fa-award"></i>
+                <span>Certifications</span>
+            </div>
+            <h2 class="section-title">Verified <span>Credentials</span></h2>
+            <p class="section-subtitle">
+                Accredited credentials confirming software expertise and engineering competence. Hover to pause.
+            </p>
+        </div>
+    </div>
+
+    <div class="carousel-wrapper">
+        <div class="carousel-viewport" id="certificatesCarousel" data-carousel="certificates">
+            <div class="carousel-track">
+                @foreach (var cert in Model.Certificates)
+                {
+                    <div class="carousel-item cert-carousel-item" data-original="true">
+                        <div class="project-card-outline cert-card-outline">
+                            <div class="glare-item-top"></div>
+                            <article class="cert-card">
+                                <div class="cert-icon">
+                                    <i class="fa-solid fa-certificate"></i>
+                                </div>
+                                <div class="cert-org">@cert.IssuingOrganization</div>
+                                <h3 class="cert-title">@cert.Title</h3>
+                                <div class="cert-meta">
+                                    <i class="fa-regular fa-calendar"></i> @cert.IssueDate.ToString("MMMM yyyy")
+                                    @if (!string.IsNullOrWhiteSpace(cert.CredentialId))
+                                    {
+                                        <span> &bull; ID: @cert.CredentialId</span>
+                                    }
+                                </div>
+
+                                <div class="cert-actions">
+                                    @if (!string.IsNullOrWhiteSpace(cert.VerificationUrl))
+                                    {
+                                        <a href="@cert.VerificationUrl" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+                                            <i class="fa-solid fa-check-double"></i>
+                                            <span>Verify</span>
+                                        </a>
+                                    }
+                                    @if (!string.IsNullOrWhiteSpace(cert.PdfUrl) || !string.IsNullOrWhiteSpace(cert.ImageUrl))
+                                    {
+                                        <a href="@(cert.PdfUrl ?? cert.ImageUrl)" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary">
+                                            <i class="fa-solid fa-eye"></i>
+                                            <span>View</span>
+                                        </a>
+                                    }
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =========================================================
+     3. SKILLS SECTION (No Percentage or Proficiency Indicators)
+     ========================================================= -->
+<section class="section section-surface" id="skills">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-badge">
+                <i class="fa-solid fa-code"></i>
+                <span>Technical Stack</span>
+            </div>
+            <h2 class="section-title">Technologies I <span>Specialize In</span></h2>
+            <p class="section-subtitle">
+                Proven tools, languages, and patterns utilized to build robust production applications.
+            </p>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="filter-nav">
+            <button type="button" class="filter-btn skill-filter-btn active" data-filter="all">All</button>
+            @foreach (var cat in Model.SkillCategories)
+            {
+                <button type="button" class="filter-btn skill-filter-btn" data-filter="@cat">@cat</button>
+            }
+        </div>
+
+        <!-- Skills Grid (No Percentages or Progress Bars) -->
+        <div class="skills-grid">
+            @foreach (var skill in Model.Skills)
+            {
+                <div class="glass-outline-card skill-card-outline skill-card" data-category="@skill.Category">
+                    <div class="glare-item-top"></div>
+                    <div class="skill-card-inner">
+                        <div class="skill-info">
+                            <div class="skill-icon">
+                                <i class="@skill.IconClass"></i>
+                            </div>
+                            <div>
+                                <div class="skill-name">@skill.Name</div>
+                                <span class="skill-category-label">@skill.Category</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- =========================================================
+     4. RESUME SECTION (Independent PDF Document)
+     ========================================================= -->
+<section class="section" id="resume">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-badge">
+                <i class="fa-solid fa-file-lines"></i>
+                <span>Resume</span>
+            </div>
+            <h2 class="section-title">Professional <span>Resume</span></h2>
+            <p class="section-subtitle">
+                Concise engineering resume highlighting core experience, full-stack architecture skills, and key achievements.
+            </p>
+        </div>
+
+        <div class="document-section-wrapper">
+            <div class="glass-outline-card document-card-outline">
+                <div class="glare-item-top"></div>
+                <div class="document-card">
+                    <div class="document-card-header">
+                        <div class="document-icon">
+                            <i class="fa-solid fa-file-lines"></i>
+                        </div>
+                        <div>
+                            <h3>Resume Document</h3>
+                            <p class="document-type-tag">Independent PDF &bull; Engineering Summary</p>
+                        </div>
+                    </div>
+
+                    @if (Model.CurrentResume != null)
+                    {
+                        <div class="document-meta-grid">
+                            <div class="document-meta-item">
+                                <span class="meta-label">File Name</span>
+                                <span class="meta-value">@Model.CurrentResume.OriginalFileName</span>
+                            </div>
+                            <div class="document-meta-item">
+                                <span class="meta-label">File Size</span>
+                                <span class="meta-value">@(Math.Max(1, Model.CurrentResume.FileSizeBytes / 1024)) KB</span>
+                            </div>
+                            <div class="document-meta-item">
+                                <span class="meta-label">Last Updated</span>
+                                <span class="meta-value">@Model.CurrentResume.CreatedAt.ToString("MMMM dd, yyyy")</span>
+                            </div>
+                        </div>
+
+                        <div class="document-actions">
+                            <a asp-controller="Home" asp-action="DownloadResume" asp-route-inline="true" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                                <i class="fa-solid fa-eye"></i>
+                                <span>View Resume PDF</span>
+                            </a>
+                            <a asp-controller="Home" asp-action="DownloadResume" class="btn btn-primary">
+                                <i class="fa-solid fa-download"></i>
+                                <span>Download Resume</span>
+                            </a>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="document-empty-state">
+                            <i class="fa-regular fa-file-pdf"></i>
+                            <p>The Resume PDF has not been uploaded yet. Once uploaded from the Admin Dashboard, it will appear here independently from the CV.</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =========================================================
+     5. CV SECTION (Independent PDF Document)
+     ========================================================= -->
+<section class="section section-surface" id="cv">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-badge">
+                <i class="fa-solid fa-file-pdf"></i>
+                <span>Curriculum Vitae</span>
+            </div>
+            <h2 class="section-title">Curriculum <span>Vitae (CV)</span></h2>
+            <p class="section-subtitle">
+                Comprehensive academic and professional Curriculum Vitae covering education, engineering work, and credentials.
+            </p>
+        </div>
+
+        <div class="document-section-wrapper">
+            <div class="glass-outline-card document-card-outline">
+                <div class="glare-item-top"></div>
+                <div class="document-card">
+                    <div class="document-card-header">
+                        <div class="document-icon">
+                            <i class="fa-solid fa-file-pdf"></i>
+                        </div>
+                        <div>
+                            <h3>Curriculum Vitae (CV)</h3>
+                            <p class="document-type-tag">Independent PDF &bull; Complete Academic &amp; Career Record</p>
+                        </div>
+                    </div>
+
+                    <div class="document-meta-grid">
+                        <div class="document-meta-item">
+                            <span class="meta-label">File Name</span>
+                            <span class="meta-value">@(Model.CurrentCv?.OriginalFileName ?? "Fady_Girgis_Youssef_CV.pdf")</span>
+                        </div>
+                        <div class="document-meta-item">
+                            <span class="meta-label">Format</span>
+                            <span class="meta-value">PDF Document @(Model.CurrentCv != null ? $"({Math.Max(1, Model.CurrentCv.FileSizeBytes / 1024)} KB)" : "")</span>
+                        </div>
+                        <div class="document-meta-item">
+                            <span class="meta-label">Last Updated</span>
+                            <span class="meta-value">@(Model.CurrentCv != null ? Model.CurrentCv.CreatedAt.ToString("MMMM dd, yyyy") : "Current Release")</span>
+                        </div>
+                    </div>
+
+                    <div class="document-actions">
+                        <a asp-controller="Home" asp-action="DownloadCv" asp-route-inline="true" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                            <i class="fa-solid fa-eye"></i>
+                            <span>View CV PDF</span>
+                        </a>
+                        <a asp-controller="Home" asp-action="DownloadCv" class="btn btn-primary">
+                            <i class="fa-solid fa-download"></i>
+                            <span>Download CV</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

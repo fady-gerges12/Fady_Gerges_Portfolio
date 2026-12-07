@@ -1,0 +1,136 @@
+@model Portfolio.Models.ViewModels.Public.HomeViewModel
+@{
+    ViewData["Title"] = "Contact";
+}
+
+<!-- =========================================================
+     CONTACT PAGE SECTION
+     ========================================================= -->
+<section class="section contact-page-section" id="contact">
+    <div class="hero-top-radial" aria-hidden="true"></div>
+    <div class="container">
+        <div class="section-header">
+            <div class="section-badge">
+                <i class="fa-solid fa-envelope"></i>
+                <span>Get In Touch</span>
+            </div>
+            <h1 class="section-title" style="font-size: 3rem;">
+                Let's Build <span>Something Extraordinary</span>
+            </h1>
+            <p class="section-subtitle">
+                Whether you have an upcoming project, freelance inquiry, or full-time opportunity, feel free to reach out.
+            </p>
+        </div>
+
+        <div class="contact-grid">
+            <!-- Contact Info Channels -->
+            <div class="glass-outline-card">
+                <div class="glare-item-top"></div>
+                <div class="contact-info-card">
+                    <h3>Direct Channels</h3>
+                    <p class="contact-intro">
+                        You can reach out through any of the following channels or send an inquiry via the form:
+                    </p>
+
+                    <div class="contact-channels">
+                        <div class="channel-item">
+                            <div class="channel-icon">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div class="channel-details">
+                                <h4>Email Address</h4>
+                                <p><a href="mailto:@Model.Settings.PrimaryEmail">@Model.Settings.PrimaryEmail</a></p>
+                            </div>
+                        </div>
+
+                        <div class="channel-item">
+                            <div class="channel-icon">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </div>
+                            <div class="channel-details">
+                                <h4>WhatsApp</h4>
+                                <p><a href="https://wa.me/@Model.Settings.WhatsAppNumber.Replace("+", "").Replace(" ", "")" target="_blank" rel="noopener noreferrer">@Model.Settings.WhatsAppNumber</a></p>
+                            </div>
+                        </div>
+
+                        <div class="channel-item">
+                            <div class="channel-icon">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div class="channel-details">
+                                <h4>Phone</h4>
+                                <p>@Model.Settings.PhoneNumber</p>
+                            </div>
+                        </div>
+
+                        <div class="channel-item">
+                            <div class="channel-icon">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div class="channel-details">
+                                <h4>Location</h4>
+                                <p>@Model.Settings.Location</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    @if (Model.SocialLinks.Any())
+                    {
+                        <div class="contact-social-row">
+                            @foreach (var social in Model.SocialLinks)
+                            {
+                                <a href="@social.Url" target="_blank" rel="noopener noreferrer" class="social-pill" title="@social.Platform" aria-label="@social.Platform">
+                                    <i class="@social.IconClass"></i>
+                                </a>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="glass-outline-card">
+                <div class="glare-item-top"></div>
+                <div class="contact-form-card">
+                    <h3>Send A Message</h3>
+
+                    <div id="contactFeedback" class="alert" style="display: none; margin-top: 1rem;"></div>
+
+                    <form id="contactForm" style="margin-top: 1.5rem;">
+                        @Html.AntiForgeryToken()
+
+                        <!-- Honeypot Bot Trap -->
+                        <div style="display: none !important;">
+                            <input type="text" name="Website" tabindex="-1" autocomplete="off" />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="Name">Your Name *</label>
+                            <input type="text" id="Name" name="Name" class="form-control" required placeholder="e.g. John Doe" />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="Email">Your Email *</label>
+                            <input type="email" id="Email" name="Email" class="form-control" required placeholder="john@example.com" />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="Subject">Subject *</label>
+                            <input type="text" id="Subject" name="Subject" class="form-control" required placeholder="e.g. Project Inquiry" />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="Message">Message *</label>
+                            <textarea id="Message" name="Message" class="form-control" rows="4" required placeholder="Tell me about your project or inquiry..."></textarea>
+                        </div>
+
+                        <button type="submit" id="contactSubmitBtn" class="btn btn-primary" style="width: 100%;">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Send Message</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

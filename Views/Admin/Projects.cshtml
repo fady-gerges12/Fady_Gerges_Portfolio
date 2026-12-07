@@ -1,0 +1,84 @@
+@model List<Portfolio.Models.Domain.ProjectItem>
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Projects Portfolio CMS";
+    var adminSecret = ViewBag.AdminSecret as string ?? string.Empty;
+}
+
+<div class="table-card">
+    <div class="table-header">
+        <div>
+            <h3><i class="fa-solid fa-laptop-code" style="color: var(--accent-cyan);"></i> Projects Portfolio</h3>
+            <p style="color: var(--text-muted); font-size: 0.85rem;">Manage project cards, thumbnails, technologies, GitHub links, and Live Demo URLs</p>
+        </div>
+        <div>
+            <a href="/@adminSecret/createoreditproject" class="btn btn-sm btn-primary">
+                <i class="fa-solid fa-plus"></i> Add New Project
+            </a>
+        </div>
+    </div>
+
+    <div style="overflow-x: auto;">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Thumbnail</th>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Featured</th>
+                    <th>Status</th>
+                    <th>Order</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var p in Model)
+                {
+                    <tr>
+                        <td>
+                            <img src="@p.ThumbnailUrl" alt="Thumb" style="width: 50px; height: 35px; object-fit: cover; border-radius: var(--radius-sm);" onerror="this.onerror=null; this.src='/images/projects/default.svg';" />
+                        </td>
+                        <td><strong>@p.Title</strong></td>
+                        <td><span class="tech-tag">@p.Category</span></td>
+                        <td>
+                            <span class="badge-status @(p.IsFeatured ? "badge-warning" : "badge-info")">
+                                @(p.IsFeatured ? "Featured" : "Standard")
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge-status @(p.IsPublished ? "badge-success" : "badge-danger")">
+                                @(p.IsPublished ? "Published" : "Draft")
+                            </span>
+                        </td>
+                        <td>@p.DisplayOrder</td>
+                        <td>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <a href="/@adminSecret/createoreditproject/@p.Id" class="btn btn-sm btn-secondary" title="Edit">
+                                    <i class="fa-solid fa-pen-to-square"></i>
+                                </a>
+                                @if (!string.IsNullOrWhiteSpace(p.LiveDemoUrl))
+                                {
+                                    <a href="@p.LiveDemoUrl" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline" title="Live Demo">
+                                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                    </a>
+                                }
+                                @if (!string.IsNullOrWhiteSpace(p.GitHubUrl))
+                                {
+                                    <a href="@p.GitHubUrl" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline" title="GitHub Repository">
+                                        <i class="fa-brands fa-github"></i>
+                                    </a>
+                                }
+                                <form asp-controller="Admin" asp-action="DeleteProject" asp-route-id="@p.Id" method="post" class="confirm-delete-form" style="display: inline;">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-sm btn-secondary" style="color: var(--accent-rose);" title="Delete">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

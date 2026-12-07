@@ -1,0 +1,152 @@
+@model Portfolio.Models.ViewModels.Public.HomeViewModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<!-- =========================================================
+     HERO SECTION (Large Profile Picture + Scoped Animated Dots)
+     ========================================================= -->
+<section class="section hero-section" id="home">
+    <div class="hero-top-radial" aria-hidden="true"></div>
+
+    <div class="container hero-grid">
+        <!-- Left: Personal Introduction & Identity -->
+        <div class="hero-content">
+            @if (Model.Settings.IsAvailableForHire)
+            {
+                <div class="hero-status">
+                    <span class="status-dot"></span>
+                    <span>Available for Full-Time &amp; Freelance Projects</span>
+                </div>
+            }
+
+            <h1 class="hero-title">
+                Hi, I am<br />
+                <span class="gradient-text">@Model.Settings.FullName</span>
+            </h1>
+
+            <h2 class="hero-role">
+                @Model.Settings.Title
+            </h2>
+
+            <p class="hero-subtitle">
+                @Model.Settings.Headline
+            </p>
+
+            <div class="hero-buttons">
+                <a href="/info" class="btn btn-primary">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>Explore Work &amp; Info</span>
+                </a>
+                <a href="/contact" class="btn btn-secondary">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>Get In Touch</span>
+                </a>
+            </div>
+
+            <!-- Social Bar -->
+            <div class="hero-socials">
+                @foreach (var social in Model.SocialLinks)
+                {
+                    <a href="@social.Url" target="_blank" rel="noopener noreferrer" class="social-pill" title="@social.Platform" aria-label="@social.Platform">
+                        <i class="@social.IconClass"></i>
+                    </a>
+                }
+            </div>
+        </div>
+
+        <!-- Right: Prominent Profile Picture + Scoped Animated Dots Around Picture -->
+        <div class="hero-visual" id="heroVisual">
+            <canvas class="hero-dots-canvas" id="heroDotsCanvas" aria-hidden="true"></canvas>
+
+            <div class="hero-portrait-outline">
+                <div class="glare-item-top"></div>
+                <div class="hero-portrait-frame">
+                    <img src="@Model.Settings.AvatarUrl" alt="@Model.Settings.FullName" />
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =========================================================
+     ABOUT ME SECTION (Preserved Homepage Content)
+     ========================================================= -->
+<section class="section section-surface" id="about">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-badge">
+                <i class="fa-solid fa-user"></i>
+                <span>About Me</span>
+            </div>
+            <h2 class="section-title">
+                Software Engineering with <span>Clean Architecture</span>
+            </h2>
+            <p class="section-subtitle">
+                @Model.Settings.ShortBio
+            </p>
+        </div>
+
+        <div class="about-grid">
+            <div class="glass-outline-card">
+                <div class="glare-item-top"></div>
+                <div class="about-card">
+                    <div class="academic-badge">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <div>
+                            <h4>Academic Background</h4>
+                            <p>@Model.Settings.AcademicBackground</p>
+                        </div>
+                    </div>
+
+                    <div class="about-narrative">
+                        @Model.Settings.AboutMe
+                    </div>
+
+                    <div class="about-actions">
+                        <a href="/info" class="btn btn-primary">
+                            <i class="fa-solid fa-compass"></i>
+                            <span>Projects, Skills &amp; Documents</span>
+                        </a>
+                        <a href="/contact" class="btn btn-outline">
+                            <i class="fa-solid fa-handshake"></i>
+                            <span>Start Collaboration</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="glass-outline-card stat-outline">
+                    <div class="glare-item-top"></div>
+                    <div class="stat-item">
+                        <div class="stat-number">@Model.Settings.YearsOfExperience+</div>
+                        <div class="stat-label">Years of Active Coding</div>
+                    </div>
+                </div>
+                <div class="glass-outline-card stat-outline">
+                    <div class="glare-item-top"></div>
+                    <div class="stat-item">
+                        <div class="stat-number">@Model.Settings.CompletedProjectsCount+</div>
+                        <div class="stat-label">Completed Projects</div>
+                    </div>
+                </div>
+                <div class="glass-outline-card stat-outline">
+                    <div class="glare-item-top"></div>
+                    <div class="stat-item">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Clean Code &amp; Security Focus</div>
+                    </div>
+                </div>
+                <div class="glass-outline-card stat-outline">
+                    <div class="glare-item-top"></div>
+                    <div class="stat-item">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Passion for Continuous Learning</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
